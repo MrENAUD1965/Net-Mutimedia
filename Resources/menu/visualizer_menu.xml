@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+  <item
+	android:id="@+id/menu_bars"
+	android:title="Bars" />
+  <item
+	android:id="@+id/menu_levelmeter_vertical"
+	android:title="Level Meter (Vertical)" />
+  <item
+	android:id="@+id/menu_levelmeter_horizontal"
+	android:title="Level Meter (Horizontal)" />
+  <item
+	android:id="@+id/menu_toggle_led"
+	android:title="Toggle LED Mode" />
+  <item
+	android:id="@+id/menu_toggle_fakeinput"
+	android:title="Toggle Fake Input" />
+</menu>

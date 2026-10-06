@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.companyname.Android_Multimedia">
+	<!-- Required permissions -->
+	<uses-permission android:name="android.permission.INTERNET" />
+	<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+	<!-- Android 13+ separates media permissions; request image-specific permission when available -->
+	<uses-permission android:name="android.permission.READ_MEDIA_IMAGES" android:required="false" />
+	<uses-permission android:name="android.permission.ACCEPT_HANDOVER" />
+	<uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+	<uses-permission android:name="android.permission.ACCESS_BLOBS_ACROSS_USERS" />
+	<uses-permission android:name="android.permission.ACCESS_CHECKIN_PROPERTIES" />
+	<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+	<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+	<uses-permission android:name="android.permission.ACCESS_HIDDEN_PROFILES" />
+	<uses-permission android:name="android.permission.ACCESS_LOCATION_EXTRA_COMMANDS" />
+	<!-- MANAGE_EXTERNAL_STORAGE is sensitive and should only be requested if absolutely required -->
+	<!-- <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" /> -->
+	<application android:allowBackup="true" android:icon="@mipmap/ic_multimedia" android:label="@string/app_name" android:supportsRtl="true">
+		<!-- MSAL requires a BrowserTabActivity to handle the system browser return -->
+		<activity android:name="microsoft.identity.client.BrowserTabActivity" android:exported="true" />
+		<activity android:name="com.companyname.Android_Multimedia.GalleryActivity" android:exported="false" />
+		<activity android:name="com.companyname.Android_Multimedia.FullscreenImageActivity" android:exported="false" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
+		<activity android:name="com.companyname.Android_Multimedia.SettingsActivity" android:exported="true" />
+		<!-- OAuth redirect receiver for PKCE flows (custom scheme) -->
+		<activity android:name="com.companyname.Android_Multimedia.OAuthRedirectActivity" android:exported="true">
+			<intent-filter>
+				<action android:name="android.intent.action.VIEW" />
+				<category android:name="android.intent.category.DEFAULT" />
+				<category android:name="android.intent.category.BROWSABLE" />
+				<data android:scheme="com.companyname.androidmultimedia" android:host="oauth2redirect" />
+			</intent-filter>
+		</activity>
+		<activity android:name="com.companyname.Android_Multimedia.DocumentViewerActivity" android:exported="false" />
+
+		<!-- FileProvider for sharing temp/downloaded files with external apps -->
+		<provider android:name="androidx.core.content.FileProvider"
+			android:authorities="${applicationId}.fileprovider"
+			android:exported="false"
+			android:grantUriPermissions="true">
+			<meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+		</provider>
+	</application>
+</manifest>

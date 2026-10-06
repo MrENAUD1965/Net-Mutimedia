@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Allow access to the app's cache directory where temp downloads are stored -->
+  <cache-path name="cache" path="." />
+  <!-- Optionally allow files in external cache -->
+  <external-cache-path name="external_cache" path="." />
+  <!-- If downloads may be saved to files dir, expose it too -->
+  <files-path name="files" path="." />
+</paths>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:orientation="vertical"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent">
+
+	<!-- App bar toolbar for menu/actions -->
+	<androidx.appcompat.widget.Toolbar
+		android:id="@+id/toolbar"
+		android:layout_width="match_parent"
+		android:layout_height="?attr/actionBarSize"
+		android:background="@color/colorPrimary"
+		android:titleTextColor="@android:color/white"
+		app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
+
+	<!-- Top dropdown with control actions -->
+	<Spinner
+		android:id="@+id/spinnerActions"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content" />
+
+	<!-- Player container: VideoView / PhotoView are beneath, exoContainer sits on top so visualizer overlays when added -->
+	<FrameLayout
+		android:id="@+id/playerContainer"
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:layout_weight="1">
+
+		<VideoView
+			android:id="@+id/videoView"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:visibility="gone" />
+
+		<!-- ImageView for photo viewing -->
+		<ImageView
+			android:id="@+id/photoView"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:scaleType="fitCenter"
+			android:visibility="gone" />
+
+		<!-- Container for ExoPlayer's PlayerView; fallback uses VideoView when ExoPlayer not available -->
+		<FrameLayout
+			android:id="@+id/exoContainer"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent">
+
+			<!-- Label shown when visualizer is active -->
+			<TextView
+				android:id="@+id/visualizerLabel"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_gravity="bottom|center"
+				android:padding="8dp"
+				android:background="#80000000"
+				android:textColor="#FFFFFF"
+				android:text="Visualizer active"
+				android:visibility="gone" />
+
+		</FrameLayout>
+
+	</FrameLayout>
+
+	<TextView
+		android:id="@+id/tagsView"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:text="Tags will appear here"
+		android:textSize="24sp"
+		android:textStyle="normal" />
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="horizontal">
+
+		<Button
+			android:id="@+id/btnPickFile"
+			android:layout_width="0dp"
+			android:layout_weight="1"
+			android:layout_height="wrap_content"
+			style="@style/GlassButton"
+			android:text="Pick File" />
+
+		<Button
+			android:id="@+id/btnPlayPause"
+			android:layout_width="0dp"
+			android:layout_weight="1"
+			android:layout_height="wrap_content"
+			style="@style/GlassButton"
+			android:text="Play" />
+
+		<Button
+			android:id="@+id/btnCloud"
+			android:layout_width="0dp"
+			android:layout_weight="1"
+			android:layout_height="wrap_content"
+			style="@style/GlassButton"
+			android:text="Settings" />
+
+		<Button
+			android:id="@+id/btnGallery"
+			android:layout_width="0dp"
+			android:layout_weight="1"
+			android:layout_height="wrap_content"
+			style="@style/GlassButton"
+			android:text="Gallery" />
+
+	</LinearLayout>
+
+</LinearLayout>

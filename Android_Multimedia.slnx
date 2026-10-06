@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Android_Multimedia/Android_Multimedia.csproj">
+    <Deploy />
+  </Project>
+</Solution>

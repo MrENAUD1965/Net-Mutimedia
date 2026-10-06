@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp"
+    android:background="#FFFFFF">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Cloud Settings"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#212121"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/btnDropboxSignIn"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        style="@style/GlassButton"
+        android:text="Configure Dropbox (paste token)"
+        android:textAllCaps="false"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/btnPickFile"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/btnGoogleSignIn"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        style="@style/GlassButton"
+        android:text="Configure Google Drive (paste token)"
+        android:textAllCaps="false"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/btnDropboxSignIn"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/tvCloudStatus"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="OneDrive: Unknown"
+        android:textSize="14sp"
+        android:textColor="#424242"
+        android:layout_marginTop="12dp"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <View
+        android:id="@+id/divider"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="#E0E0E0"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/tvCloudStatus"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/btnOneDriveSignIn"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        style="@style/GlassButton"
+        android:text="Sign in to OneDrive"
+        android:textAllCaps="false"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/divider"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/btnPickFile"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        style="@style/GlassButton"
+        android:text="Pick file to play"
+        android:textAllCaps="false"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/btnOneDriveSignIn"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/tvHint"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Use this to connect your OneDrive account for cloud backups."
+        android:textSize="12sp"
+        android:textColor="#757575"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/btnPickFile"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Overlay container moved inside the single root ConstraintLayout -->
+    <FrameLayout
+        android:id="@+id/frameOverlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- other UI controls here (buttons, toolbars, etc) -->
+
+        <!-- Visualizer must be the last child so it's drawn on top -->
+        <!-- Use a plain View placeholder for the visualizer overlay; the real VisualizerView
+             is created dynamically by the app code (VisualizerActivity/MainActivity).
+             Avoid referencing a non-existent custom view class in layout XML which can
+             cause inflation errors. -->
+        <Android_Multimedia.VUMeterView
+            android:id="@+id/visualizer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="visible"
+            android:elevation="8dp" />
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

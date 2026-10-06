@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:orientation="vertical"
+	android:padding="16dp"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent">
+
+	<TextView
+		android:id="@+id/tvCloudStatus"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:text="Cloud status"
+		android:textAppearance="?android:attr/textAppearanceMedium" />
+
+	<Button
+		android:id="@+id/btnOneDriveSignIn"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		style="@style/GlassButton"
+		android:text="Sign in to OneDrive" />
+
+	<!-- Optional provider buttons (kept hidden unless needed) -->
+	<Button
+		android:id="@+id/btnDropboxSignIn"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		style="@style/GlassButton"
+		android:text="Sign in to Dropbox" />
+
+	<Button
+		android:id="@+id/btnGoogleSignIn"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		style="@style/GlassButton"
+		android:text="Sign in to Google" />
+
+</LinearLayout>

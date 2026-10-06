@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<!-- App theme used by Activities that reference @style/AppTheme -->
+  <!-- AppCompat / Material theme. Requires AndroidX AppCompat and Material packages -->
+
+  <!-- Rounded button background/style applied app-wide via AppTheme -->
+  <style name="RoundedButton" parent="@android:style/Widget.Button">
+	<item name="android:background">@drawable/rounded_button</item>
+	<item name="android:textAllCaps">false</item>
+  </style>
+
+  <!-- Glass button style: glossy / translucent highlight -->
+  <style name="GlassButton" parent="@android:style/Widget.Button">
+	<item name="android:background">@drawable/glass_button</item>
+	<item name="android:textAllCaps">false</item>
+  </style>
+
+  <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+	<!-- Material / AppCompat color attributes -->
+	<item name="colorPrimary">#6200EE</item>
+	<item name="colorPrimaryDark">#3700B3</item>
+	<item name="colorAccent">#03DAC5</item>
+	<!-- Preserve action bar settings -->
+	<item name="android:windowNoTitle">false</item>
+	<item name="android:windowActionBar">true</item>
+  </style>
+
+  <!-- Variant of AppTheme that applies rounded buttons only when used -->
+  <style name="AppTheme.RoundedButtons" parent="AppTheme">
+	<!-- Apply rounded button style to this theme only -->
+	<item name="android:buttonStyle">@style/RoundedButton</item>
+  </style>
+
+  <!-- Variant that applies the glass button style when used -->
+  <style name="AppTheme.GlassButtons" parent="AppTheme">
+	<item name="android:buttonStyle">@style/GlassButton</item>
+  </style>
+</resources>

@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+        <!-- Native visualizer is optional; define NATIVE_VISUALIZER in your build configuration to enable Android.Media.Visualizer usage -->
+      <!-- (EXOPLAYER disabled) Use platform VideoView or add binding to enable ExoPlayer integration -->
+    <ApplicationId>com.companyname.Android_Multimedia</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <!--
+      Enables trim analyzers and full trimming during Release mode.
+      To learn more, see: https://learn.microsoft.com/dotnet/core/deploying/trimming/trimming-options#trimming-granularity
+    -->
+    <TrimMode>full</TrimMode>
+    <!-- Define EXOPLAYER to include the platform ExoPlayer implementation when the binding project is present -->
+    <DefineConstants>EXOPLAYER</DefineConstants>
+  </PropertyGroup>
+    <ItemGroup>
+      <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.12" />
+      <PackageReference Include="TagLibSharp" Version="2.3.0" />
+      <PackageReference Include="Dropbox.Api" Version="7.3.0" />
+      <PackageReference Include="Microsoft.Graph" Version="6.7.0" />
+      <PackageReference Include="Microsoft.Identity.Client" Version="4.90.0" />
+      <PackageReference Include="Xamarin.AndroidX.AppCompat" Version="1.8.0" />
+      <PackageReference Include="Xamarin.AndroidX.Collection" Version="1.6.0.1" />
+      <PackageReference Include="Xamarin.AndroidX.Core" Version="1.19.0.1" />
+      <PackageReference Include="Xamarin.AndroidX.ViewPager2" Version="1.1.0.11" />
+      <PackageReference Include="Xamarin.Google.Android.Material" Version="1.14.0.6" />
+      <PackageReference Include="Xamarin.KotlinX.AtomicFU" Version="0.33.0.1" />
+      <PackageReference Include="Xamarin.KotlinX.AtomicFU.Jvm" Version="0.33.0.1" />
+      <PackageReference Include="Xamarin.KotlinX.Coroutines.Android" Version="1.11.0.1" />
+    </ItemGroup>
+  <ItemGroup>
+    <!-- Include local ExoPlayer binding stubs so the EXOPLAYER implementation compiles -->
+    <Compile Include="..\ExoPlayerBinding\**\*.cs" />
+    <!-- Include the ExoPlayerManager helper created under Platforms/Android -->
+    <Compile Include="..\Platforms\Android\ExoPlayerManager.cs" />
+  </ItemGroup>
+  <!-- To use the local ExoPlayer binding project, add a ProjectReference to ../ExoPlayerBinding/ExoPlayerBinding.csproj here. -->
+</Project>

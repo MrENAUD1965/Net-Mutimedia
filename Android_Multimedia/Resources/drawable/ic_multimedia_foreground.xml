@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+	android:width="108dp"
+	android:height="108dp"
+	android:viewportWidth="108"
+	android:viewportHeight="108">
+
+	<!-- Circle background accent (transparent since adaptive icon background provided) -->
+	<path
+		android:fillColor="#00000000"
+		android:pathData="M0,0h108v108h-108z" />
+
+	<!-- Play triangle -->
+	<path
+		android:fillColor="#FFFFFF"
+		android:pathData="M36,30 L36,78 L78,54 z" />
+
+	<!-- Music note: simple stem + note head -->
+	<path
+		android:fillColor="#FFFFFF"
+		android:pathData="M72,30 v18 c0,6 -6,10 -12,10 c-6,0 -12,-4 -12,-10 v-6 h-6 v18 c0,10 10,18 22,18 c12,0 22,-8 22,-18 v-34 h-14 z" />
+</vector>
